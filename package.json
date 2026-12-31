@@ -8,6 +8,9 @@
   },
   "keywords": [],
   "author": "Riyadh Al Nur <riyadhalnur@verticalaxisbd.com> (https://verticalaxisbd.com/)",
+  "contributors": [
+    "ledondev520 (https://github.com/ledondev520)"
+  ],
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/riyadhalnur/lambda-twitter-blog-hook/issues"

@@ -61,6 +61,13 @@ func Handler(request events.APIGatewayProxyRequest) (events.APIGatewayProxyRespo
 	}
 
 	newTweet := fmt.Sprintf("New post 🗞️ 🗞️ - %s %s%s", postName, baseLink, postLink)
+	newTweet, ok := withHashtags(newTweet, baseLink+postLink, commitMessage[3:])
+	if !ok {
+		return events.APIGatewayProxyResponse{
+			StatusCode: http.StatusBadRequest,
+			Body:       "post title and link exceed the tweet limit",
+		}, nil
+	}
 	tweet, err := api.PostTweet(newTweet, nil)
 	if err != nil {
 		return events.APIGatewayProxyResponse{

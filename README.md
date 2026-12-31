@@ -43,7 +43,21 @@ secrets:
 The title of the post
 permalink-of-the-post
 ```  
-2. Profit!  
+2. Optionally add a comma-separated `Tags:` line after the permalink.
+
+```
+[NEW POST]
+How the dashboard works
+dashboard
+Tags: Go, open source, dashboards
+```
+
+This appends `#Go #opensource #dashboards`. The hook reads the commit
+message, so no additional request for the article is needed. Duplicate
+tags and tags that do not fit are skipped. The 280-character budget counts
+non-ASCII characters conservatively as two and reserves at least 23 for
+the link. If the title and link already exceed the budget, the hook
+returns HTTP 400 without posting.
 
 ### Contributing  
 Read the [CONTRIBUTING](CONTRIBUTING.md) guide for information.  
